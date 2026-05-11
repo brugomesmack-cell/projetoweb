@@ -1,0 +1,825 @@
+/* Fontes e ícones */
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap");
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css");
+
+/* =========================
+   CONFIGURAÇÕES GERAIS
+========================= */
+
+:root {
+  --azul: #3157e7;
+  --azul-escuro: #1f3fc4;
+  --preto: #151515;
+  --cinza: #555555;
+  --cinza-claro: #f5f7ff;
+  --branco: #ffffff;
+  --borda: #e7e9f2;
+  --sombra: 0 18px 35px rgba(0, 0, 0, 0.08);
+  --raio: 24px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Montserrat", Arial, sans-serif;
+  background-color: var(--cinza-claro);
+  color: var(--preto);
+  min-height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+a {
+  text-decoration: none;
+}
+
+input,
+textarea,
+button {
+  font-family: "Montserrat", Arial, sans-serif;
+}
+
+/* =========================
+   CABEÇALHO
+========================= */
+
+.cabecalho {
+  background-color: var(--branco);
+  padding: 22px 7%;
+  min-height: 82px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+
+  border-bottom: 1px solid var(--borda);
+}
+
+.logo {
+  color: var(--azul);
+  font-size: 28px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.logo::before {
+  content: "\f121";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+
+  margin-right: 10px;
+  font-size: 22px;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.menu a {
+  color: var(--preto);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+
+  position: relative;
+  padding-bottom: 5px;
+}
+
+.menu a:hover,
+.menu a.ativo {
+  color: var(--azul);
+}
+
+.menu a::after {
+  content: "";
+  width: 0;
+  height: 2px;
+
+  background-color: var(--azul);
+
+  position: absolute;
+  left: 0;
+  bottom: 0;
+
+  transition: 0.3s;
+}
+
+.menu a:hover::after,
+.menu a.ativo::after {
+  width: 100%;
+}
+
+.botao-login {
+  background-color: var(--azul);
+  color: var(--branco);
+
+  padding: 11px 24px;
+  border-radius: 30px;
+
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  transition: 0.3s;
+}
+
+.botao-login:hover,
+.botao-login.ativo {
+  background-color: var(--azul-escuro);
+}
+
+/* =========================
+   PÁGINA INICIAL
+========================= */
+
+.inicio {
+  min-height: calc(100vh - 82px);
+  padding: 80px 7%;
+
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 60px;
+
+  background:
+    radial-gradient(circle at top right, rgba(49, 87, 231, 0.13), transparent 35%),
+    linear-gradient(135deg, #ffffff, #f4f6ff);
+}
+
+.texto-inicio {
+  max-width: 680px;
+}
+
+.texto-inicio h1 {
+  font-size: 54px;
+  line-height: 1.08;
+  font-weight: 800;
+  color: var(--preto);
+  margin-bottom: 26px;
+}
+
+.texto-inicio p {
+  font-size: 18px;
+  line-height: 1.9;
+  color: var(--cinza);
+  margin-bottom: 34px;
+}
+
+.botao {
+  display: inline-block;
+
+  background-color: var(--azul);
+  color: var(--branco);
+
+  padding: 13px 30px;
+  border-radius: 30px;
+
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 4px;
+
+  transition: 0.3s;
+}
+
+.botao:hover {
+  background-color: var(--azul-escuro);
+  transform: translateY(-2px);
+}
+
+.quem-somos {
+  background-color: var(--branco);
+  padding: 42px 36px;
+  border-radius: var(--raio);
+
+  box-shadow: var(--sombra);
+  border: 1px solid var(--borda);
+
+  text-align: center;
+}
+
+.quem-somos::before {
+  content: "\f5fc";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+
+  background-color: rgba(49, 87, 231, 0.12);
+  color: var(--azul);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 0 auto 24px;
+  font-size: 28px;
+}
+
+.quem-somos h2 {
+  color: var(--preto);
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 5px;
+  margin-bottom: 18px;
+}
+
+.quem-somos p {
+  color: var(--cinza);
+  line-height: 1.8;
+}
+
+/* =========================
+   PÁGINAS INTERNAS
+========================= */
+
+.area-cliente,
+.servicos,
+.diferenciais,
+.contato {
+  padding: 76px 7%;
+  min-height: calc(100vh - 82px);
+  background:
+    radial-gradient(circle at top left, rgba(49, 87, 231, 0.08), transparent 30%),
+    #ffffff;
+}
+
+.area-cliente h1,
+.servicos h1,
+.diferenciais h1,
+.contato h1 {
+  font-size: 44px;
+  font-weight: 800;
+  color: var(--preto);
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.area-cliente > p,
+.servicos > p,
+.contato > p {
+  max-width: 780px;
+  margin: 0 auto 42px;
+
+  text-align: center;
+  color: var(--cinza);
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.lista-cards {
+  max-width: 1120px;
+  margin: 44px auto 0;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.card {
+  background-color: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+
+  padding: 34px 28px;
+  min-height: 230px;
+
+  text-align: center;
+
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.05);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--sombra);
+}
+
+.card::before {
+  content: "\f121";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+
+  background-color: rgba(49, 87, 231, 0.12);
+  color: var(--azul);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 0 auto 22px;
+  font-size: 24px;
+}
+
+.card h2 {
+  color: var(--preto);
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+.card p {
+  color: var(--cinza);
+  font-size: 14.5px;
+  line-height: 1.75;
+}
+
+.card a {
+  display: inline-block;
+  margin-top: 22px;
+
+  color: var(--azul);
+
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+.card a:hover {
+  color: var(--azul-escuro);
+}
+
+/* ÍCONES - ÁREA DO CLIENTE */
+
+.area-cliente .card:nth-child(1)::before {
+  content: "\f0ae";
+}
+
+.area-cliente .card:nth-child(2)::before {
+  content: "\f017";
+}
+
+.area-cliente .card:nth-child(3)::before {
+  content: "\f09d";
+}
+
+.area-cliente .card:nth-child(4)::before {
+  content: "\f044";
+}
+
+.area-cliente .card:nth-child(5)::before {
+  content: "\f590";
+}
+
+/* ÍCONES - SERVIÇOS */
+
+.servicos .card:nth-child(1)::before {
+  content: "\f0ac";
+}
+
+.servicos .card:nth-child(2)::before {
+  content: "\f121";
+}
+
+.servicos .card:nth-child(3)::before {
+  content: "\f085";
+}
+
+.servicos .card:nth-child(4)::before {
+  content: "\f3cd";
+}
+
+.servicos .card:nth-child(5)::before {
+  content: "\f53f";
+}
+
+/* ÍCONES - DIFERENCIAIS */
+
+.diferenciais .card:nth-child(1)::before {
+  content: "\f2b5";
+}
+
+.diferenciais .card:nth-child(2)::before {
+  content: "\f155";
+}
+
+.diferenciais .card:nth-child(3)::before {
+  content: "\f0e7";
+}
+
+.diferenciais .card:nth-child(4)::before {
+  content: "\f0ad";
+}
+
+.diferenciais .card:nth-child(5)::before {
+  content: "\f1cd";
+}
+
+/* =========================
+   LOGIN
+========================= */
+
+.pagina-login {
+  min-height: calc(100vh - 82px);
+  padding: 70px 7%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  background:
+    radial-gradient(circle at top, rgba(49, 87, 231, 0.13), transparent 35%),
+    linear-gradient(135deg, #ffffff, #f4f6ff);
+}
+
+.pagina-login h1 {
+  color: var(--azul);
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: 8px;
+  margin-bottom: 16px;
+}
+
+.pagina-login h2 {
+  color: var(--preto);
+  font-size: 27px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.pagina-login p {
+  color: var(--cinza);
+  font-size: 15px;
+  margin-bottom: 30px;
+}
+
+.pagina-login form {
+  width: 100%;
+  max-width: 420px;
+
+  background-color: var(--branco);
+  padding: 38px;
+  border-radius: 28px;
+
+  box-shadow: var(--sombra);
+  border: 1px solid var(--borda);
+
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.pagina-login label {
+  color: var(--preto);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+
+  margin-bottom: 8px;
+}
+
+.pagina-login label::before {
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  color: var(--azul);
+  margin-right: 8px;
+}
+
+.pagina-login label[for="email"]::before {
+  content: "\f0e0";
+}
+
+.pagina-login label[for="senha"]::before {
+  content: "\f023";
+}
+
+.pagina-login input {
+  width: 100%;
+
+  padding: 15px 17px;
+  margin-bottom: 18px;
+
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+
+  background-color: #f9faff;
+  color: var(--preto);
+  font-size: 14px;
+}
+
+.pagina-login input:focus {
+  border-color: var(--azul);
+  outline: none;
+}
+
+.pagina-login form a {
+  color: var(--preto);
+
+  text-align: right;
+
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+
+  margin-bottom: 24px;
+}
+
+.pagina-login form a:hover {
+  color: var(--azul);
+}
+
+.pagina-login button {
+  background-color: var(--azul);
+  color: var(--branco);
+
+  border: none;
+  border-radius: 30px;
+
+  padding: 14px;
+
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 3px;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.pagina-login button:hover {
+  background-color: var(--azul-escuro);
+  transform: translateY(-2px);
+}
+
+/* =========================
+   CONTATO
+========================= */
+
+.conteudo-contato {
+  max-width: 1080px;
+  margin: 46px auto 0;
+
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 32px;
+}
+
+.contato-direto,
+.formulario-contato {
+  background-color: var(--branco);
+  padding: 36px;
+  border-radius: var(--raio);
+
+  border: 1px solid var(--borda);
+  box-shadow: var(--sombra);
+}
+
+.contato-direto h2,
+.formulario-contato h2 {
+  color: var(--preto);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 5px;
+  margin-bottom: 28px;
+}
+
+.contato-direto p {
+  color: var(--cinza);
+  font-size: 14px;
+  line-height: 1.7;
+  letter-spacing: 2px;
+
+  margin-bottom: 18px;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.contato-direto p::before {
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+
+  background-color: rgba(49, 87, 231, 0.12);
+  color: var(--azul);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+  font-size: 15px;
+}
+
+.contato-direto p:nth-of-type(1)::before {
+  content: "\f0e0";
+}
+
+.contato-direto p:nth-of-type(2)::before {
+  content: "\f16d";
+  font-family: "Font Awesome 6 Brands";
+  font-weight: 400;
+}
+
+.contato-direto p:nth-of-type(3)::before {
+  content: "\f0ac";
+}
+
+.contato-direto p:nth-of-type(4)::before {
+  content: "\f232";
+  font-family: "Font Awesome 6 Brands";
+  font-weight: 400;
+}
+
+.formulario-contato form {
+  display: flex;
+  flex-direction: column;
+}
+
+.formulario-contato label {
+  color: var(--preto);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+
+  margin-bottom: 8px;
+}
+
+.formulario-contato input,
+.formulario-contato textarea {
+  width: 100%;
+
+  padding: 15px 17px;
+  margin-bottom: 18px;
+
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+
+  background-color: #f9faff;
+  color: var(--preto);
+  font-size: 14px;
+}
+
+.formulario-contato textarea {
+  height: 150px;
+  resize: none;
+}
+
+.formulario-contato input:focus,
+.formulario-contato textarea:focus {
+  border-color: var(--azul);
+  outline: none;
+}
+
+.formulario-contato button {
+  background-color: var(--azul);
+  color: var(--branco);
+
+  border: none;
+  border-radius: 30px;
+
+  padding: 15px;
+
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 4px;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.formulario-contato button:hover {
+  background-color: var(--azul-escuro);
+  transform: translateY(-2px);
+}
+
+/* =========================
+   RODAPÉ
+========================= */
+
+/* No seu Canva não aparece rodapé. Por isso escondi visualmente. */
+.rodape {
+  display: none;
+}
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+
+@media (max-width: 980px) {
+  .cabecalho {
+    flex-direction: column;
+    padding: 20px 5%;
+  }
+
+  .menu {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .inicio {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 70px 5%;
+  }
+
+  .texto-inicio {
+    margin: 0 auto;
+  }
+
+  .quem-somos {
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .lista-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .conteudo-contato {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .logo {
+    font-size: 24px;
+  }
+
+  .menu a {
+    font-size: 11px;
+  }
+
+  .botao-login {
+    font-size: 11px;
+    padding: 10px 22px;
+  }
+
+  .texto-inicio h1,
+  .area-cliente h1,
+  .servicos h1,
+  .diferenciais h1,
+  .contato h1 {
+    font-size: 34px;
+  }
+
+  .texto-inicio p,
+  .area-cliente > p,
+  .servicos > p,
+  .contato > p {
+    font-size: 15px;
+  }
+
+  .lista-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 30px 24px;
+  }
+
+  .pagina-login form,
+  .contato-direto,
+  .formulario-contato {
+    padding: 28px;
+  }
+
+  .pagina-login h1 {
+    font-size: 32px;
+    letter-spacing: 5px;
+  }
+
+  .contato-direto p {
+    letter-spacing: 1px;
+    font-size: 13px;
+  }
+}
